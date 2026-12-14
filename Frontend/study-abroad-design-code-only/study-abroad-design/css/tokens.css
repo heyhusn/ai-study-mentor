@@ -1,0 +1,31 @@
+/* Compiled from tokens.json (Study Abroad Mentor design system, v2). */
+:root, [data-theme="light"] {
+  --surface:#f6f7f8; --surface-raised:#ffffff; --surface-sunken:#eef0f2; --line:#e2e5e9; --border:#828a96; --ink:#101828; --ink-muted:#475467;
+  --brand:#0b7a5c; --brand-hover:#086649; --on-brand:#ffffff; --brand-ink:#08694f; --brand-soft:#e2f4ee;
+  --accent:#f26b1d; --on-accent:#1a0d03; --accent-ink:#b54708; --accent-soft:#fff1e6;
+  --warning:#e6a100; --warning-ink:#8a5a00; --warning-soft:#fff6dd;
+  --info:#2563eb; --on-info:#ffffff; --info-ink:#1d4fd8; --info-soft:#e7efff;
+  --danger:#d92d20; --on-danger:#ffffff; --danger-ink:#b42318; --danger-soft:#fee4e2;
+  --focus:#2563eb; --link:var(--info-ink);
+  --shadow-xs:0 1px 2px rgba(16,24,40,0.06); --shadow-sm:0 1px 3px rgba(16,24,40,0.08), 0 1px 2px rgba(16,24,40,0.04);
+  --shadow-md:0 8px 24px rgba(16,24,40,0.08); --shadow-lg:0 20px 48px rgba(16,24,40,0.14);
+}
+[data-theme="dark"] {
+  --surface:#0e1116; --surface-raised:#161b22; --surface-sunken:#0a0d11; --line:#262d36; --border:#6b7684; --ink:#eef1f4; --ink-muted:#a3adba;
+  --brand:#34c79a; --brand-hover:#5ad8b0; --on-brand:#04130d; --brand-ink:#5ad8b0; --brand-soft:#0e2a22;
+  --accent:#ff8a3d; --on-accent:#1a0d03; --accent-ink:#ffa366; --accent-soft:#33190a;
+  --warning:#f7c948; --warning-ink:#f7c948; --warning-soft:#332605;
+  --info:#6c9cff; --on-info:#06122e; --info-ink:#8fb3ff; --info-soft:#12224a;
+  --danger:#ff6b5e; --on-danger:#2a0603; --danger-ink:#ff8a80; --danger-soft:#3a1210;
+  --focus:#8fb3ff; --link:var(--info-ink);
+  --shadow-xs:0 1px 2px rgba(0,0,0,0.5); --shadow-sm:0 1px 3px rgba(0,0,0,0.5);
+  --shadow-md:0 8px 24px rgba(0,0,0,0.5); --shadow-lg:0 20px 48px rgba(0,0,0,0.6);
+}
+:root {
+  --space-1:4px; --space-2:8px; --space-3:12px; --space-4:16px; --space-5:24px; --space-6:32px; --space-7:48px; --space-8:80px;
+  --radius-sm:6px; --radius-md:10px; --radius-lg:14px; --radius-pill:999px;
+  --z-sticky:10; --z-menu:30; --z-dialog:50; --z-toast:70;
+  --font-sans:"Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-urdu:"Noto Nastaliq Urdu", "Jameel Noori Nastaleeq", serif;
+  --font-urdu-ui:"Noto Naskh Arabic", "Noto Nastaliq Urdu", Tahoma, sans-serif;
+}
