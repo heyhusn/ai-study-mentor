@@ -1,0 +1,33 @@
+/* Compiled from tokens.json (Study Abroad Mentor design system, v2). */
+:root, [data-theme="light"] {
+  --surface:#f6f7f8; --surface-raised:#ffffff; --surface-sunken:#eef0f2; --line:#e2e5e9; --border:#828a96; --ink:#101828; --ink-muted:#475467;
+  --brand:#0b7a5c; --brand-hover:#086649; --on-brand:#ffffff; --brand-ink:#08694f; --brand-soft:#e2f4ee;
+  --accent:#f26b1d; --on-accent:#1a0d03; --accent-ink:#b54708; --accent-soft:#fff1e6;
+  --warning:#e6a100; --warning-ink:#8a5a00; --warning-soft:#fff6dd;
+  --info:#2563eb; --on-info:#ffffff; --info-ink:#1d4fd8; --info-soft:#e7efff;
+  --danger:#d92d20; --on-danger:#ffffff; --danger-ink:#b42318; --danger-soft:#fee4e2;
+  --focus:#2563eb; --link:var(--info-ink);
+  --shadow-xs:0 1px 2px rgba(16,24,40,0.06); --shadow-sm:0 1px 3px rgba(16,24,40,0.08), 0 1px 2px rgba(16,24,40,0.04);
+  --shadow-md:0 8px 24px rgba(16,24,40,0.08); --shadow-lg:0 20px 48px rgba(16,24,40,0.14);
+}
+[data-theme="dark"] {
+  /* Simplified grey/black scheme: near-black surfaces, grey text,
+     one restrained light-grey accent instead of brand colours. */
+  --surface:#0a0a0b; --surface-raised:#17181a; --surface-sunken:#050506; --line:#26272a; --border:#55565c; --ink:#f2f2f3; --ink-muted:#a8a9ad;
+  --brand:#e8e8ea; --brand-hover:#ffffff; --on-brand:#111113; --brand-ink:#d4d4d8; --brand-soft:#232326;
+  --accent:#c9c9ce; --on-accent:#111113; --accent-ink:#d4d4d8; --accent-soft:#232326;
+  --warning:#d8c58a; --warning-ink:#e3d3a3; --warning-soft:#26231a;
+  --info:#b9c4d6; --on-info:#111113; --info-ink:#c3cede; --info-soft:#1d2026;
+  --danger:#e08a82; --on-danger:#1a0d0b; --danger-ink:#e8a49c; --danger-soft:#2a1a18;
+  --focus:#d4d4d8; --link:var(--info-ink);
+  --shadow-xs:0 1px 2px rgba(0,0,0,0.5); --shadow-sm:0 1px 3px rgba(0,0,0,0.5);
+  --shadow-md:0 8px 24px rgba(0,0,0,0.5); --shadow-lg:0 20px 48px rgba(0,0,0,0.6);
+}
+:root {
+  --space-1:4px; --space-2:8px; --space-3:12px; --space-4:16px; --space-5:24px; --space-6:32px; --space-7:48px; --space-8:80px;
+  --radius-sm:6px; --radius-md:10px; --radius-lg:14px; --radius-pill:999px;
+  --z-sticky:10; --z-menu:30; --z-dialog:50; --z-toast:70;
+  --font-sans:"Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-urdu:"Noto Nastaliq Urdu", "Jameel Noori Nastaleeq", serif;
+  --font-urdu-ui:"Noto Naskh Arabic", "Noto Nastaliq Urdu", Tahoma, sans-serif;
+}

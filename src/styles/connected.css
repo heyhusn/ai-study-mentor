@@ -1,0 +1,55 @@
+/* Added by Muse: styles for the functional layer only.
+   The four original design-system files are untouched. */
+.asm-toast-wrap{position:fixed;inset:auto 16px 16px auto;z-index:var(--z-toast);display:flex;flex-direction:column;gap:8px;max-width:min(360px,calc(100vw - 32px))}
+[dir="rtl"] .asm-toast-wrap{inset:auto auto 16px 16px}
+.asm-toast{background:var(--ink);color:var(--surface);border-radius:var(--radius-md);padding:12px 16px;font:500 14px/1.45 var(--font-sans);box-shadow:var(--shadow-lg);animation:asm-in .22s ease both}
+.asm-toast b{color:var(--surface)}
+.asm-toast--ok{background:var(--brand);color:var(--on-brand)}
+.asm-toast--err{background:var(--danger);color:var(--on-danger)}
+@keyframes asm-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.asm-overlay{position:fixed;inset:0;z-index:var(--z-dialog);background:rgba(8,12,16,.52);display:flex;align-items:center;justify-content:center;padding:20px;animation:asm-in .18s ease both}
+.asm-dialog{background:var(--surface-raised);color:var(--ink);border:1px solid var(--line);border-radius:var(--radius-lg);box-shadow:var(--shadow-lg);max-width:440px;width:100%;padding:24px;font-family:var(--font-sans)}
+.asm-dialog h2{font-size:19px;margin:0 0 8px}
+.asm-dialog p{color:var(--ink-muted);font-size:14px;line-height:1.55;margin:0 0 18px}
+.asm-dialog .asm-actions{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
+.asm-field-error{color:var(--danger-ink);font-size:13px;margin-top:6px}
+.asm-invalid{border-color:var(--danger)!important;box-shadow:0 0 0 3px var(--danger-soft)}
+.asm-hidden{display:none!important}
+.asm-count-badge{display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:20px;padding:0 6px;border-radius:var(--radius-pill);background:var(--accent);color:var(--on-accent);font:700 11px var(--font-sans)}
+.asm-msg-mine{align-self:flex-end;background:var(--brand);color:var(--on-brand);border-radius:16px 16px 4px 16px;padding:10px 14px;max-width:78%;font-size:14px;line-height:1.5}
+[dir="rtl"] .asm-msg-mine{border-radius:16px 16px 16px 4px}
+.asm-typing{color:var(--ink-muted);font-size:13px;font-style:italic}
+button[disabled]{opacity:.55;cursor:not-allowed}
+.asm-progress{height:8px;border-radius:var(--radius-pill);background:var(--surface-sunken);overflow:hidden}
+.asm-progress>i{display:block;height:100%;background:var(--brand);border-radius:inherit;transition:width .3s ease}
+
+/* Dark theme: simple black-to-grey gradient backdrop */
+[data-theme="dark"] body{background:linear-gradient(180deg,#000000 0%,#101012 45%,#1a1b1e 100%);background-attachment:fixed}
+
+/* Side-panel menu button visible at every width (design hid it on desktop) */
+.menu-btn{display:inline-flex !important}
+.asm-menu-fixed{position:fixed;top:12px;inset-inline-start:12px;z-index:55;background:var(--surface-raised)}
+/* Screen roots carry data-theme="light"; when the app is dark, they must
+   follow the dark grey/black tokens instead of staying light. */
+html[data-theme="dark"] [data-theme="light"]{
+  --surface:#0a0a0b; --surface-raised:#17181a; --surface-sunken:#050506; --line:#26272a; --border:#55565c; --ink:#f2f2f3; --ink-muted:#a8a9ad;
+  --brand:#e8e8ea; --brand-hover:#ffffff; --on-brand:#111113; --brand-ink:#d4d4d8; --brand-soft:#232326;
+  --accent:#c9c9ce; --on-accent:#111113; --accent-ink:#d4d4d8; --accent-soft:#232326;
+  --warning:#d8c58a; --warning-ink:#e3d3a3; --warning-soft:#26231a;
+  --info:#b9c4d6; --on-info:#111113; --info-ink:#c3cede; --info-soft:#1d2026;
+  --danger:#e08a82; --on-danger:#1a0d0b; --danger-ink:#e8a49c; --danger-soft:#2a1a18;
+  --focus:#d4d4d8; --link:var(--info-ink);
+}
+
+.asm-menu-injected{margin-inline-end:8px;flex:0 0 auto}
+@media (min-width:901px){.asm-menu-when-sidebar{display:none !important}}
+
+/* Urdu/English toggle on every page (added 20 Dec 2026): segmented
+   EN | اردو control in the topbar/header, or fixed in the corner on
+   screens that have no header. Order stays EN-then-Urdu in both
+   directions so the control never jumps around. */
+.asm-lang-toggle{display:inline-flex;flex:0 0 auto;direction:ltr;border:1px solid var(--line);border-radius:var(--radius-pill);background:var(--surface-sunken);padding:2px;gap:2px}
+.asm-lang-toggle button{border:0;background:transparent;color:var(--ink-muted);font:600 13px/1 var(--font-sans);padding:6px 10px;border-radius:var(--radius-pill);cursor:pointer;white-space:nowrap}
+.asm-lang-toggle button[aria-pressed="true"]{background:var(--brand);color:var(--on-brand)}
+.asm-lang-toggle button:focus-visible{outline:2px solid var(--focus);outline-offset:1px}
+.asm-lang-fixed{position:fixed;top:12px;inset-inline-end:12px;z-index:45;background:var(--surface-raised);box-shadow:var(--shadow-lg)}
