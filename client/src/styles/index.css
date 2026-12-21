@@ -1,0 +1,855 @@
+@import "tailwindcss";
+@import "leaflet/dist/leaflet.css";
+@import "./tokens.css";
+
+@layer base {
+  /* The page itself must never scroll or wobble sideways on a phone. */
+  @supports (overflow: clip) {
+    html,
+    body {
+      overflow-x: clip;
+    }
+  }
+  /* Grid items default to min-width:auto, so one long line can stretch the whole column. */
+  :where(.grid) > * {
+    min-width: 0;
+  }
+
+  body {
+    max-width: 100%;
+    overscroll-behavior-x: none;
+    margin: 0;
+    font-family: var(--font-sans);
+    background-color: var(--surface);
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+    font-feature-settings: "tnum" 1;
+    transition: background-color 280ms cubic-bezier(0.22, 1, 0.36, 1), color 220ms ease;
+  }
+
+  [dir="rtl"] body,
+  [lang="ur"] {
+    font-family: var(--font-urdu), var(--font-sans);
+  }
+}
+
+/* Smooth Live Animated Hero Background (Light: Original Green | Dark: Navy) */
+.ae-geo-bg {
+  position: relative;
+  background-color: #f6f7f8;
+  overflow: hidden;
+}
+
+.ae-live-bg {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.ae-live-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(72px);
+  opacity: 0.14;
+  will-change: transform;
+}
+
+.ae-live-orb-1 {
+  width: 440px;
+  height: 440px;
+  top: -120px;
+  right: -80px;
+  background: #0b7a5c;
+  animation: aeDriftOne 18s ease-in-out infinite alternate;
+}
+
+.ae-live-orb-2 {
+  width: 380px;
+  height: 380px;
+  bottom: -140px;
+  left: -90px;
+  background: #08694f;
+  animation: aeDriftTwo 22s ease-in-out infinite alternate;
+}
+
+.ae-live-orb-3 {
+  width: 300px;
+  height: 300px;
+  top: 35%;
+  left: 42%;
+  background: #0b7a5c;
+  opacity: 0.08;
+  animation: aeDriftThree 26s ease-in-out infinite alternate;
+}
+
+.ae-live-grid {
+  position: absolute;
+  inset: -40px;
+  background-image:
+    linear-gradient(to right, rgba(11, 122, 92, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(11, 122, 92, 0.05) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse 80% 75% at 50% 45%, #000 30%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 80% 75% at 50% 45%, #000 30%, transparent 100%);
+  animation: aeGridPan 28s linear infinite;
+  will-change: transform;
+}
+
+@keyframes aeDriftOne {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  100% { transform: translate3d(-48px, 38px, 0) scale(1.08); }
+}
+
+@keyframes aeDriftTwo {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  100% { transform: translate3d(52px, -34px, 0) scale(1.06); }
+}
+
+@keyframes aeDriftThree {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  100% { transform: translate3d(-32px, -28px, 0) scale(0.92); }
+}
+
+@keyframes aeGridPan {
+  0% { transform: translate3d(0, 0, 0); }
+  100% { transform: translate3d(56px, 56px, 0); }
+}
+
+[data-theme="dark"] .ae-geo-bg {
+  background-color: #061722;
+  background-image: none;
+}
+[data-theme="dark"] .ae-live-orb-1,
+[data-theme="dark"] .ae-live-orb-2,
+[data-theme="dark"] .ae-live-orb-3 {
+  background: #0b2633;
+  opacity: 0.16;
+}
+[data-theme="dark"] .ae-live-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+}
+
+.ae-hero-accent {
+  color: #0b7a5c;
+}
+[data-theme="dark"] .ae-hero-accent {
+  background: none;
+  -webkit-background-clip: initial;
+  background-clip: initial;
+  color: #f4f6f9;
+}
+
+.ae-banner-gradient,
+.ae-card.ae-banner-gradient {
+  background: #0b7a5c !important;
+  border-color: #0b7a5c !important;
+  color: #ffffff !important;
+}
+[data-theme="dark"] .ae-banner-gradient,
+[data-theme="dark"] .ae-card.ae-banner-gradient {
+  background: #092535 !important;
+  border-color: #303a40 !important;
+  color: #ffffff !important;
+}
+
+/* Primary button: Green in light mode, Flat Matte Navy in dark mode */
+.ae-cta-gold {
+  background: #0b7a5c;
+  color: #ffffff;
+  border: 1.5px solid #0b7a5c;
+  box-shadow: none;
+}
+[data-theme="dark"] .ae-cta-gold {
+  background: #092535;
+  border-color: #3a454b;
+}
+
+/* Keep the sidebar and hamburger drawer in the same deep navy system. */
+[data-theme="dark"] aside.lg\:flex,
+[data-theme="dark"] .ae-drawer-panel {
+  background: #061722 !important;
+  border-color: #303a40 !important;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   Hover system — one rule for the whole app, light AND dark:
+   hovering recolours the TEXT and ICON inside a control.
+   It never paints, lightens or swaps a background.
+   ───────────────────────────────────────────────────────────── */
+:root,
+[data-theme="light"] {
+  --hover-fg: #7c6215;          /* text-only controls */
+  --hover-fg-on-fill: #f0d283;  /* text/icon on a solid green button */
+  --hover-nav: #0b7a5c;         /* sidebar / header / footer links */
+}
+[data-theme="dark"] {
+  --hover-fg: #f2bd4b;
+  --hover-fg-on-fill: #ffd36b;
+  --hover-nav: #f2bd4b;
+}
+
+:where(a[href], button) {
+  transition: color 150ms ease, border-color 150ms ease;
+}
+:where(a[href], button) :where(svg, span, strong, i, b) {
+  transition: color 150ms ease;
+}
+
+/* Nav-style links never get a box behind them */
+header nav a,
+aside nav a,
+footer a {
+  background: transparent !important;
+}
+header nav a svg,
+aside nav a svg {
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), color 150ms ease;
+}
+aside nav a[aria-current="page"],
+aside nav a[aria-current="page"] *:not(.rounded-full) {
+  color: var(--brand-ink) !important;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  /* 1 · text-only and outlined controls: text + icon change colour */
+  :is(a[href], button, [role='button']):not(:disabled):not(.sa-toggle):not(.ae-card):not(.ae-ig-tab):not(.ae-cta-gold):not(.ae-no-hover):not([aria-disabled='true']):not(header nav a):not(aside nav a):not(footer a):not([style*='background: var(--brand)']):not([style*='background: rgb(15, 35, 66)']):not([style*='color: var(--danger)']):hover,
+  :is(a[href], button, [role='button']):not(:disabled):not(.sa-toggle):not(.ae-card):not(.ae-ig-tab):not(.ae-cta-gold):not(.ae-no-hover):not([aria-disabled='true']):not(header nav a):not(aside nav a):not(footer a):not([style*='background: var(--brand)']):not([style*='background: rgb(15, 35, 66)']):not([style*='color: var(--danger)']):hover :is(svg, span, strong, i, b, small, em, p) {
+    color: var(--hover-fg) !important;
+  }
+
+  /* 2 · solid navy buttons: background stays, text + icon turn gold */
+  .ae-cta-gold:not(:disabled):hover,
+  .ae-cta-gold:not(:disabled):hover :is(svg, span, strong, i, b, small, em, p),
+  :is(a[href], button)[style*='background: var(--brand)']:not(:disabled):hover,
+  :is(a[href], button)[style*='background: var(--brand)']:not(:disabled):hover :is(svg, span, strong, i, b, small, em, p),
+  :is(a[href], button)[style*='background: rgb(15, 35, 66)']:not(:disabled):hover,
+  :is(a[href], button)[style*='background: rgb(15, 35, 66)']:not(:disabled):hover :is(svg, span, strong, i, b, small, em, p) {
+    color: var(--hover-fg-on-fill) !important;
+  }
+
+  /* 3 · destructive text buttons */
+  :is(a[href], button)[style*='color: var(--danger)']:not(:disabled):hover,
+  :is(a[href], button)[style*='color: var(--danger)']:not(:disabled):hover :is(svg, span, strong, i, b, small, em, p) {
+    color: var(--danger-ink) !important;
+  }
+
+  /* 4 · sidebar, header and footer links: icon + text brighten, no box */
+  header nav a:hover,
+  aside nav a:hover,
+  footer a:hover {
+    background: transparent !important;
+    border-color: transparent !important;
+    box-shadow: none !important;
+    color: var(--hover-nav) !important;
+  }
+  header nav a:hover *,
+  aside nav a:hover *,
+  footer a:hover * {
+    color: var(--hover-nav) !important;
+  }
+  header nav a:hover svg,
+  aside nav a:hover svg {
+    transform: scale(1.1);
+  }
+}
+
+/* Instagram-Style Floating Mobile Bottom Navbar */
+.ae-ig-nav {
+  position: fixed;
+  bottom: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(calc(100% - 28px), 360px);
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(15, 35, 66, 0.1);
+  box-shadow: 0 10px 30px rgba(15, 35, 66, 0.14);
+}
+[data-theme="dark"] .ae-ig-nav {
+  background: rgba(25, 33, 39, 0.97);
+  border-color: rgba(173, 182, 187, 0.18);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.42);
+}
+.ae-ig-tab {
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  height: 48px;
+  border-radius: 9999px;
+  background: transparent !important;
+  color: #64748b;
+  text-decoration: none;
+  font-size: 10px;
+  font-weight: 600;
+  transition: color 180ms ease;
+}
+[data-theme="dark"] .ae-ig-tab {
+  color: #a1a1aa;
+}
+.ae-ig-tab .ae-ig-icon {
+  font-size: 18px;
+  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1), color 180ms ease;
+}
+.ae-ig-tab:hover,
+.ae-ig-tab[aria-current="page"] {
+  background: transparent !important;
+  box-shadow: none !important;
+  border-color: transparent !important;
+  color: #0b7a5c !important;
+}
+[data-theme="dark"] .ae-ig-tab:hover,
+[data-theme="dark"] .ae-ig-tab[aria-current="page"] {
+  color: #ffffff !important;
+}
+.ae-ig-tab:hover .ae-ig-icon,
+.ae-ig-tab[aria-current="page"] .ae-ig-icon {
+  transform: scale(1.16);
+}
+.ae-ig-tab[aria-current="page"] {
+  font-weight: 800;
+}
+.ae-ig-tab[aria-current="page"]::after {
+  content: "";
+  position: absolute;
+  bottom: 4px;
+  width: 4px;
+  height: 4px;
+  border-radius: 9999px;
+  background: #0b7a5c;
+}
+[data-theme="dark"] .ae-ig-tab[aria-current="page"]::after {
+  background: #ffffff;
+}
+
+/* Original UI/UX Pill Theme Toggle */
+.sa-toggle {
+  font: inherit;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  padding: 0;
+  border: 0;
+  background: none;
+  border-radius: 999px;
+}
+.sa-toggle-track {
+  width: 52px;
+  height: 28px;
+  box-sizing: border-box;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--surface-sunken);
+  position: relative;
+  transition: background-color 180ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.sa-toggle-knob {
+  position: absolute;
+  top: 2px;
+  inset-inline-start: 2px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--surface-raised);
+  color: var(--ink-muted);
+  box-shadow: var(--shadow-sm);
+  display: grid;
+  place-items: center;
+  will-change: transform;
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), background-color 220ms ease;
+}
+.sa-toggle-icon {
+  position: absolute;
+  will-change: transform, opacity;
+  transition: opacity 220ms cubic-bezier(0.22, 1, 0.36, 1), transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.sa-toggle-sun {
+  opacity: 1;
+  transform: scale(1) rotate(0deg);
+}
+.sa-toggle-moon {
+  opacity: 0;
+  transform: scale(0.45) rotate(-65deg);
+}
+.sa-toggle[aria-checked="true"] .sa-toggle-sun {
+  opacity: 0;
+  transform: scale(0.45) rotate(65deg);
+}
+.sa-toggle[aria-checked="true"] .sa-toggle-moon {
+  opacity: 1;
+  transform: scale(1) rotate(0deg);
+}
+.sa-toggle[aria-checked="true"] .sa-toggle-knob {
+  transform: translateX(24px);
+}
+[dir="rtl"] .sa-toggle[aria-checked="true"] .sa-toggle-knob {
+  transform: translateX(-24px);
+}
+
+/* Simple clean Urdu / EN switcher matching UI/UX */
+.sa-lang-btn {
+  background: transparent;
+  border: 1px solid transparent;
+  padding: 6px 10px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ocean-ink);
+  cursor: pointer;
+  transition: all 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.sa-lang-label {
+  display: inline-block;
+  animation: aeFadeUp 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* 120fps GPU-composited Hamburger -> Cross morph & Slide-Opacity Mobile Drawer */
+.ae-burger-box {
+  position: relative;
+  width: 20px;
+  height: 16px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.ae-burger-line {
+  position: absolute;
+  left: 1px;
+  width: 18px;
+  height: 2px;
+  border-radius: 999px;
+  background-color: currentColor;
+  will-change: transform, opacity;
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1), opacity 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.ae-burger-line-1 {
+  transform: translate3d(0, -5.5px, 0) rotate(0deg);
+}
+.ae-burger-line-2 {
+  transform: translate3d(0, 0, 0) scaleX(1);
+  opacity: 1;
+}
+.ae-burger-line-3 {
+  transform: translate3d(0, 5.5px, 0) rotate(0deg);
+}
+[aria-expanded="true"] .ae-burger-line-1 {
+  transform: translate3d(0, 0, 0) rotate(45deg);
+}
+[aria-expanded="true"] .ae-burger-line-2 {
+  transform: translate3d(0, 0, 0) scaleX(0);
+  opacity: 0;
+}
+[aria-expanded="true"] .ae-burger-line-3 {
+  transform: translate3d(0, 0, 0) rotate(-45deg);
+}
+
+.ae-drawer-wrap {
+  position: fixed;
+  top: 4rem;
+  inset-inline: 0;
+  bottom: 0;
+  z-index: 40;
+  display: flex;
+  pointer-events: none;
+  visibility: hidden;
+  transition: visibility 0s linear 300ms;
+}
+.ae-drawer-wrap[data-open="true"] {
+  pointer-events: auto;
+  visibility: visible;
+  transition: visibility 0s linear 0s;
+}
+.ae-drawer-backdrop {
+  position: fixed;
+  top: 4rem;
+  inset-inline: 0;
+  bottom: 0;
+  background: rgba(8, 19, 38, 0.52);
+  backdrop-filter: blur(2px);
+  opacity: 0;
+  will-change: opacity;
+  transition: opacity 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.ae-drawer-wrap[data-open="true"] .ae-drawer-backdrop {
+  opacity: 1;
+}
+.ae-drawer-panel {
+  position: relative;
+  z-index: 1;
+  width: min(18rem, 85vw);
+  height: 100%;
+  background: var(--surface-raised);
+  border-inline-end: 1px solid var(--line);
+  box-shadow: var(--shadow-lg);
+  transform: translate3d(-100%, 0, 0);
+  opacity: 0;
+  will-change: transform, opacity;
+  transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1), opacity 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+[dir="rtl"] .ae-drawer-panel {
+  transform: translate3d(100%, 0, 0);
+}
+.ae-drawer-wrap[data-open="true"] .ae-drawer-panel {
+  transform: translate3d(0, 0, 0);
+  opacity: 1;
+}
+
+.ae-card {
+  background: var(--surface-raised);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  box-shadow: var(--shadow-sm);
+  transition: box-shadow 240ms ease, border-color 220ms ease;
+}
+[data-theme="dark"] .ae-card {
+  background: var(--surface-raised);
+}
+@media (hover: hover) and (pointer: fine) {
+  .ae-card-hover:hover {
+    box-shadow: var(--shadow-md);
+    border-color: var(--ocean);
+  }
+}
+
+.ae-floating-badge {
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(10px);
+  border: 1px solid #dbe5f1;
+  box-shadow: 0 14px 34px rgba(15, 35, 66, 0.14);
+}
+[data-theme="dark"] .ae-floating-badge {
+  background: var(--surface-raised);
+  border-color: var(--line);
+}
+
+.ae-tnum {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Smooth 120fps Directional Opacity Entrances (Up / Down / Left / Right) */
+@keyframes aeFadeUp {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+@keyframes aeFadeDown {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -14px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+@keyframes aeFadeLeft {
+  from {
+    opacity: 0;
+    transform: translate3d(-18px, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+@keyframes aeFadeRight {
+  from {
+    opacity: 0;
+    transform: translate3d(18px, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+.ae-enter,
+.ae-fade-up {
+  animation: aeFadeUp 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.ae-fade-down {
+  animation: aeFadeDown 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.ae-fade-left {
+  animation: aeFadeLeft 460ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.ae-fade-right {
+  animation: aeFadeRight 460ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes aeFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+/* Every route change gently enters from alternating sides with opacity. */
+@keyframes aeRouteFromLeft {
+  from { opacity: 0; transform: translate3d(-28px, 0, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+@keyframes aeRouteFromRight {
+  from { opacity: 0; transform: translate3d(28px, 0, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+.ae-route-enter {
+  min-width: 0;
+  animation-duration: 380ms;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  animation-fill-mode: both;
+  will-change: transform, opacity;
+}
+.ae-route-enter-from-left { animation-name: aeRouteFromLeft; }
+.ae-route-enter-from-right { animation-name: aeRouteFromRight; }
+@media (min-width: 1024px) {
+  .ae-route-enter { animation-duration: 440ms; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+
+.ae-mentor-filters {
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+}
+.ae-mentor-filters::-webkit-scrollbar {
+  display: none;
+}
+
+/* ───────── Mentor gigs (Fiverr / Upwork style) ───────── */
+.ae-gig {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.ae-gig-media {
+  position: relative;
+}
+.ae-gig-frame {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: 13px 13px 0 0;
+  background: var(--surface-sunken);
+  direction: ltr;
+  touch-action: pan-y;
+}
+.ae-gig-track {
+  display: flex;
+  height: 100%;
+  transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.ae-gig-slide {
+  flex: 0 0 100%;
+  min-width: 0;
+  height: 100%;
+}
+.ae-gig-slide img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+.ae-gig-shade {
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 42%;
+  background: linear-gradient(to top, rgba(8, 19, 38, 0.5), transparent);
+  pointer-events: none;
+}
+.ae-gig-badge {
+  position: absolute;
+  top: 10px;
+  inset-inline-start: 10px;
+  z-index: 2;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 800;
+  background: #ffffff;
+  color: #0f2342;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+  pointer-events: none;
+}
+.ae-gig-nav {
+  position: absolute;
+  top: 50%;
+  z-index: 3;
+  width: 30px;
+  height: 30px;
+  margin-top: -15px;
+  border: 0;
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  background: rgba(255, 255, 255, 0.92);
+  color: #0f2342;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.22);
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 160ms ease, color 150ms ease;
+}
+.ae-gig-prev { left: 8px; }
+.ae-gig-next { right: 8px; }
+.ae-gig:hover .ae-gig-nav,
+.ae-gig-nav:focus-visible {
+  opacity: 1;
+}
+@media (hover: none) {
+  .ae-gig-nav {
+    opacity: 1;
+    width: 28px;
+    height: 28px;
+    margin-top: -14px;
+  }
+}
+.ae-gig-dots {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 10px;
+  z-index: 2;
+  display: flex;
+  justify-content: center;
+  gap: 5px;
+  pointer-events: none;
+}
+.ae-gig-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.55);
+  transition: width 200ms ease, background-color 200ms ease;
+}
+.ae-gig-dot[data-on="true"] {
+  width: 16px;
+  background: #ffffff;
+}
+
+/* Profile photo sits on the bottom-left corner of the photo frame */
+.ae-gig-avatar {
+  position: absolute;
+  left: 14px;
+  bottom: -26px;
+  z-index: 2;
+  width: 56px;
+  height: 56px;
+  border-radius: 999px;
+  border: 3px solid var(--surface-raised);
+  background: #0f2342;
+  color: #ffffff;
+  display: grid;
+  place-items: center;
+  font-size: 16px;
+  font-weight: 800;
+  object-fit: cover;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(8, 19, 38, 0.25);
+  pointer-events: none;
+}
+[dir="rtl"] .ae-gig-avatar {
+  left: auto;
+  right: 14px;
+}
+[data-theme="dark"] .ae-gig-avatar {
+  background: #273137;
+  border-color: #192127;
+}
+
+.ae-gig-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+  padding: 10px 16px 16px;
+}
+.ae-gig-by {
+  min-height: 40px;
+  padding-inline-start: 64px;
+  min-width: 0;
+}
+.ae-gig-title {
+  font-size: 15px;
+  font-weight: 800;
+  line-height: 1.35;
+  color: var(--ink);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.ae-gig-link {
+  color: inherit;
+  text-decoration: none;
+}
+/* Whole card is clickable, like a marketplace listing */
+.ae-gig-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: 14px;
+}
+.ae-gig-foot {
+  margin-top: auto;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+}
+.ae-gig-cta {
+  color: var(--ocean);
+  transition: color 150ms ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  .ae-gig:hover .ae-gig-cta {
+    color: var(--hover-fg);
+  }
+}
+
+/* Round profile photo / initials used across the app */
+.ae-avatar {
+  flex-shrink: 0;
+  aspect-ratio: 1 / 1;
+  border-radius: 999px;
+  object-fit: cover;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  line-height: 1;
+  background: #0f2342;
+  color: #ffffff;
+}
+[data-theme="dark"] .ae-avatar {
+  background: #273137;
+}

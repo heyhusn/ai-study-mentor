@@ -1,0 +1,121 @@
+/* Abroad Ease — Light: Original Study Abroad Green | Dark: Navy (Sidebar/Drawer stays Dark) */
+:root,
+[data-theme='light'] {
+  --surface: #f6f7f8;
+  --surface-raised: #ffffff;
+  --surface-sunken: #eef0f2;
+  --line: #e2e5e9;
+  --border: #828a96;
+  --ink: #101828;
+  --ink-muted: #475467;
+
+  /* Original Study Abroad Design Green Palette */
+  --brand: #0b7a5c;
+  --brand-hover: #086649;
+  --on-brand: #ffffff;
+  --brand-ink: #08694f;
+  --brand-soft: #e2f4ee;
+
+  --ocean: #0b7a5c;
+  --ocean-hover: #086649;
+  --ocean-soft: #e2f4ee;
+  --ocean-ink: #08694f;
+
+  /* Subtle Premium Gold Accent */
+  --gold: #b8962e;
+  --gold-soft: #f8f4e6;
+  --gold-ink: #7c6215;
+
+  --accent: #0b7a5c;
+  --on-accent: #ffffff;
+  --accent-ink: #08694f;
+  --accent-soft: #e2f4ee;
+
+  --success: #0b7a5c;
+  --success-soft: #e2f4ee;
+  --success-ink: #08694f;
+
+  --warning: #e6a100;
+  --warning-ink: #8a5a00;
+  --warning-soft: #fff6dd;
+
+  --info: #0b7a5c;
+  --on-info: #ffffff;
+  --info-ink: #08694f;
+  --info-soft: #e2f4ee;
+
+  --danger: #d92d20;
+  --on-danger: #ffffff;
+  --danger-ink: #b42318;
+  --danger-soft: #fee4e2;
+
+  --focus: #0b7a5c;
+  --link: #08694f;
+
+  --shadow-xs: 0 1px 2px rgba(16, 24, 40, 0.06);
+  --shadow-sm: 0 1px 3px rgba(16, 24, 40, 0.08), 0 1px 2px rgba(16, 24, 40, 0.04);
+  --shadow-md: 0 8px 24px rgba(16, 24, 40, 0.08);
+  --shadow-lg: 0 20px 48px rgba(16, 24, 40, 0.14);
+}
+
+[data-theme='dark'] {
+  /* Deep matte ocean blue paired with quiet charcoal-gray surfaces. */
+  --surface: #061722;
+  --surface-raised: #192127;
+  --surface-sunken: #0a1b25;
+  --line: #303a40;
+  --border: #3a454b;
+  --ink: #f4f6f9;
+  --ink-muted: #b7bec2;
+
+  --brand: #092535;
+  --brand-hover: #102d3c;
+  --on-brand: #ffffff;
+  --brand-ink: #e4e7e9;
+  --brand-soft: #273137;
+
+  --ocean: #a5afb4;
+  --ocean-hover: #d7dcdf;
+  --ocean-soft: #283238;
+  --ocean-ink: #d7dcdf;
+
+  --gold: #d4af37;
+  --gold-soft: #252012;
+  --gold-ink: #eab308;
+
+  --accent: #adb6bb;
+  --on-accent: #0a1b25;
+  --accent-ink: #f4f6f9;
+  --accent-soft: #283238;
+
+  --success: #34c79a;
+  --success-soft: #0e2a22;
+  --success-ink: #5ad8b0;
+
+  --warning: #f7c948;
+  --warning-ink: #f7c948;
+  --warning-soft: #332605;
+
+  --info: #adb6bb;
+  --on-info: #0a1b25;
+  --info-ink: #e4e7e9;
+  --info-soft: #283238;
+
+  --danger: #ff6b5e;
+  --on-danger: #2a0603;
+  --danger-ink: #ff8a80;
+  --danger-soft: #3a1210;
+
+  --focus: #adb6bb;
+  --link: #e4e7e9;
+
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.35);
+  --shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 10px 24px rgba(0, 0, 0, 0.5);
+  --shadow-lg: 0 20px 44px rgba(0, 0, 0, 0.6);
+}
+
+:root {
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-urdu: 'Noto Naskh Arabic', Tahoma, sans-serif;
+}
