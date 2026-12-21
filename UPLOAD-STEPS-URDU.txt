@@ -1,0 +1,36 @@
+GITHUB UPLOAD STEPS (Roman Urdu)
+================================
+
+1. Is ZIP ko extract karo. Andar "ai-study-mentor" folder milega.
+2. Us folder ke ANDAR ki saari files/folders copy karke apne Desktop
+   wale purane "ai-study-mentor" folder mein paste kar do.
+   Windows pooche to "Replace the files in the destination" choose karo.
+   Is se missing "src" aur "public" folders add ho jayenge.
+3. Purana "Frontend" design folder delete NA karo. Ye ZIP usay
+   overwrite nahi karta, sirf usmein ek README add karta hai.
+4. Desktop wale ai-study-mentor folder mein terminal kholo aur pehle
+   local check karo:
+       npm install
+       npm run dev
+   Browser mein terminal wala localhost address kholo. Site chal jaye
+   to terminal mein Ctrl+C dabakar server band kar do.
+   Note: index.html ko double-click karke mat kholo, wo blank ayega.
+5. Phir GitHub par bhejne ke liye ye commands chalao:
+       git branch
+       git status
+   Apni branch par ho (maslan umar-frontend) to aage barho.
+   Agar git status mein node_modules ki files nazar ayen, pehle ye chalao:
+       git rm -r --cached node_modules dist
+   (dist na ho to sirf node_modules likho. Ye sirf GitHub se hatata hai,
+   tumhare laptop se delete nahi karta.)
+6. Phir:
+       git add .
+       git commit -m "Add functional React front end (215 screens) with src"
+       git push origin umar-frontend
+   (Branch ka naam apna wala likho agar mukhtalif hai.)
+7. GitHub par ja kar check karo ke root mein src folder, package.json
+   aur index.html nazar aa rahe hain, aur node_modules nazar NAHI aa raha.
+
+Yaad rakho: GitHub code sirf store karta hai, run nahi karta.
+Clone karne wala npm install + npm run dev se chalayega.
+Live link chahiye to repo ko Vercel se connect karna hoga.
